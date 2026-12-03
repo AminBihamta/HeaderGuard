@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>Website header checker</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <main>
+            <h1>HeaderGuard</h1>
+            <h2>Check your website's HTTP security headers.</h2>
+            <p>
+                Enter your website URL to see which security headers are present
+                and view their configured values.
+            </p>
+            <form id="url-form">
+                <div id="field-div">
+                    <input
+                        type="text"
+                        id="website-url"
+                        name="website-url"
+                        placeholder=" "
+                    />
+                    <label for="website-url">Website URL</label>
+                </div>
+                <div class="submit-div" id="submit-div">
+                    <input
+                        class="custom-button"
+                        type="submit"
+                        value="Find headers"
+                    />
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="white"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="lucide lucide-search preview-icon"
+                    >
+                        <path d="m21 21-4.34-4.34" />
+                        <circle cx="11" cy="11" r="8" />
+                    </svg>
+                </div>
+            </form>
+            <span id="error-text"></span>
+            <div id="quick-headers">
+                <div>
+                    <span>Header</span>
+                    <span>Value</span>
+                    <span>Status</span>
+                </div>
+                <div>
+                    <span>Strict Transport Security </span>
+                    <span id="hsts-header"></span>
+                    <span id="hsts-header-q"></span>
+                </div>
+                <div>
+                    <span>Content Security Policy </span>
+                    <span id="csp-header"></span>
+                    <span id="csp-header-q"></span>
+                </div>
+                <div>
+                    <span>X Content Type Option </span>
+                    <span id="xcto-header"></span>
+                    <span id="xcto-header-q"></span>
+                </div>
+                <div>
+                    <span>X frame Options </span>
+                    <span id="xframe-header"></span>
+                    <span id="xframe-header-q"></span>
+                </div>
+                <div>
+                    <span>Referrer Policy </span>
+                    <span id="rp-header"></span>
+                    <span id="rp-header-q"></span>
+                </div>
+                <div>
+                    <span>Permission Policy </span>
+                    <span id="pp-header"></span>
+                    <span id="pp-header-q"></span>
+                </div>
+            </div>
+
+        </main>
+    </body>
+</html>

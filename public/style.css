@@ -1,0 +1,335 @@
+:root {
+    --primary-color: #16277a;
+    --secondary-color: #f9f8fc;
+    --primary-color-highlight: #555efa;
+    --primary-color-shadow: #020769;
+}
+
+* {
+    corner-shape: squircle;
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+html,
+body {
+    background-color: var(--secondary-color);
+    padding: 0px;
+    margin: 0px;
+    overflow-x: hidden;
+}
+
+html {
+    padding: 20px;
+}
+
+html * {
+    color: var(--secondary-color);
+}
+
+input {
+    color: var(--primary-color);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    vertical-align: middle;
+    width: 100%;
+    height: calc(100dvh - 40px);
+    gap: 20px;
+}
+
+main * {
+    color: var(--primary-color);
+}
+
+#field-div {
+    display: flex;
+    flex-direction: column;
+}
+
+form {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.submit-div {
+    /*background: linear-gradient(
+        var(--primary-color-highlight),
+        var(--primary-color),
+        var(--primary-color-shadow)
+    );*/
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+    border-radius: 20px;
+    padding: 12px 15px;
+    /*box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;*/
+    transition:
+        box-shadow 0.3s,
+        background 2s,
+        transform 0.3s;
+
+    transform: scale(1);
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    vertical-align: middle;
+}
+
+.submit-div:hover {
+    /*box-shadow: none;*/
+    cursor: pointer;
+    /*background: radial-gradient(
+        var(--primary-color-highlight),
+        var(--primary-color-shadow)
+    );*/
+    transform: scale(0.97);
+}
+
+.submit-div:hover input {
+    animation: inputAnimation 1s ease-in-out infinite alternate;
+}
+
+.submit-div:hover svg {
+    animation: iconAnimation 1s ease-in-out infinite alternate;
+}
+
+@keyframes inputAnimation {
+    from {
+        transform: translateX(0px);
+    }
+    to {
+        transform: translateX(-2.5px);
+    }
+}
+
+@keyframes iconAnimation {
+    from {
+        transform: translateX(0px);
+    }
+    to {
+        transform: translateX(2.5px);
+    }
+}
+
+.submit-div * {
+    cursor: pointer;
+}
+
+.submit-div input {
+    display: flex;
+    background-color: transparent;
+    border: none;
+    color: var(--secondary-color);
+    height: fit-content;
+}
+
+#field-div input {
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    width: 100%;
+    padding: 12px 15px;
+    /*box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;*/
+    background-color: var(--secondary-color);
+    outline: none;
+}
+
+#field-div {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 400px;
+}
+
+#url-form {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+#field-div label {
+    position: absolute;
+    transform: translate(5px, 10px);
+    background-color: var(--secondary-color);
+    padding: 0px 10px;
+    transition: transform 0.3s;
+}
+
+#field-div input:focus + label,
+#field-div input:not(:placeholder-shown) + label {
+    transform: translate(-10px, -10px) scale(0.7);
+}
+
+#field-div label {
+    pointer-events: none;
+}
+
+h1,
+h2,
+h3 {
+    padding: 0px;
+    margin: 0px;
+    text-align: center;
+}
+
+#error-text {
+    color: oklch(44.4% 0.177 26.899);
+    min-height: 20px;
+}
+
+#quick-headers {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    height: fit-content;
+    max-width: 1200px;
+}
+
+#quick-headers > div {
+    display: grid;
+    grid-template-columns: 200px 1fr 50px;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 100%;
+    border-width: 0.5px 1px 0.5px 1px;
+    border-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+    border-style: solid;
+    padding: 10px 20px;
+}
+
+#quick-headers > div:first-child {
+    border-radius: 20px 20px 0px 0px;
+    border-width: 1px;
+    border-width: 1px 1px 0.5px 1px;
+    background-color: color-mix(in srgb, var(--primary-color) 2%, transparent);
+    border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+}
+
+#quick-headers > div:last-child {
+    border-radius: 0px 0px 20px 20px;
+    border-width: 0.5px 1px 1px 1px;
+}
+
+#quick-headers > div span {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#quick-headers > div span:last-child {
+    display: flex;
+    justify-content: center;
+}
+
+#quick-headers > div:first-child span {
+    font-weight: bold;
+}
+
+#quick-headers.enabled {
+    max-height: 1500px;
+    height: fit-content;
+}
+
+.found * {
+    color: green;
+}
+
+.missing * {
+    color: oklch(44.4% 0.177 26.899);
+}
+
+#headers {
+    margin-top: 20px;
+}
+
+#field-div input.invalid {
+    display: none !important;
+}
+
+* {
+    max-width: 100vw;
+}
+
+.success {
+    background-color: oklch(96.2% 0.044 156.743) !important;
+    border-color: oklch(52.7% 0.154 150.069) !important;
+}
+
+.success * {
+    color: oklch(52.7% 0.154 150.069) !important;
+}
+
+.fail {
+    background-color: oklch(93.6% 0.032 17.717) !important;
+    border-color: oklch(44.4% 0.177 26.899) !important;
+}
+
+.fail * {
+    color: oklch(44.4% 0.177 26.899) !important;
+}
+
+#url-form {
+    margin-top: 20px;
+}
+
+.shake {
+    animation: shakeAnimation 0.3s ease-in-out alternate;
+    transition: transform 0.3s ease-in-out;
+}
+
+@keyframes shakeAnimation {
+    from {
+        transform: translateX(0px);
+    }
+
+    20% {
+        transform: translateX(10px);
+    }
+
+    70% {
+        transform: translateX(-10px);
+    }
+    to {
+        transform: translateX(0px);
+    }
+}
+p {
+    text-align: center;
+}
+
+@media only screen and (max-width: 600px) {
+    #quick-headers > div {
+        flex-direction: column;
+        display: flex;
+        position: relative;
+    }
+
+    #quick-headers > div > span:last-child {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 100%;
+        justify-content: end;
+    }
+
+    #quick-headers > div > span:nth-child(2){
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    input[type="submit"] {
+        display: none !important;
+    }
+}
