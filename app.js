@@ -13,9 +13,32 @@ const securityHeaders = [
   "permissions-policy",
 ];
 
+function parseScanURL(input) {
+  if (typeof input != "string") return null;
+  try {
+    const url = new URL(input);
+
+    if (url.protocol != "http:" && url.protocol != "https:") {
+      return null;
+    }
+
+    if (url.username || url.password) {
+      return null;
+    }
+
+    return url;
+  } catch {
+    return null;
+  }
+}
+
 app.get("/api/scan", async (req, res) => {
   try {
-    const url = req.query.url;
+    const url = parseScanURL(req.query.url);
+    if (url === null) {
+      return res.status(400).json({error: "Enter a valid HTTP or HTTPS URL."})
+    }
+
     const response = await fetch(url);
     let result = {};
     securityHeaders.forEach((item) => {
